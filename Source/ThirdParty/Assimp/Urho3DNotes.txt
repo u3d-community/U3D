@@ -1,0 +1,11 @@
+URL: https://github.com/assimp/assimp
+Date: 02.12.2026
+https://github.com/assimp/assimp/releases/tag/v6.0.6
+
+Urho3D modifications:
+1. CMakeLists.txt, code/CMakeLists.txt: tools, samples, tests and install disabled; CMake minimum 3.17;
+   pugixml, rapidjson and stb come from Urho3D ThirdParty; IFCReaderGen1_2x3.cpp built with -Os on MinGW debug.
+2. code/Common/StbCommon.h: includes stb_image.h from Urho3D ThirdParty.
+3. code/PostProcessing/TriangulateProcess.cpp: max_out capped to 32-bit numeric limits.
+4. contrib/Open3DGC: memset casts to void*.
+contrib/pugixml, contrib/rapidjson and contrib/stb are not vendored.

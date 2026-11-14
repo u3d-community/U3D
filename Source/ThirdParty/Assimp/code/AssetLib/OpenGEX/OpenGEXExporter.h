@@ -2,7 +2,7 @@
 Open Asset Import Library (assimp)
 ----------------------------------------------------------------------
 
-Copyright (c) 2006-2024, assimp team
+Copyright (c) 2006-2026, assimp team
 
 All rights reserved.
 
@@ -54,7 +54,7 @@ namespace OpenGEX {
 
 class OpenGEXExporter {
 public:
-    OpenGEXExporter();
+    OpenGEXExporter() = default;
     ~OpenGEXExporter() = default;
     bool exportScene( const char *filename, const aiScene* pScene );
 };

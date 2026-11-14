@@ -2,7 +2,7 @@
 Open Asset Import Library (assimp)
 ----------------------------------------------------------------------
 
-Copyright (c) 2006-2024, assimp team
+Copyright (c) 2006-2026, assimp team
 
 All rights reserved.
 
@@ -43,7 +43,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef ASSIMP_BUILD_NO_EXPORT
 #ifndef ASSIMP_BUILD_NO_3MF_EXPORTER
 
-#include <memory>
 #include <sstream>
 #include <vector>
 #include <assimp/vector3.h>
@@ -61,14 +60,13 @@ class IOStream;
 
 namespace D3MF {
 
-
 struct OpcPackageRelationship;
 
 class D3MFExporter {
 public:
     D3MFExporter( const char* pFile, const aiScene* pScene );
     ~D3MFExporter();
-    bool validate();
+    bool validate() const;
     bool exportArchive( const char *file );
     bool exportContentTypes();
     bool exportRelations();
@@ -92,15 +90,14 @@ protected:
 
 private:
     std::string mArchiveName;
-    zip_t *m_zipArchive;
-    const aiScene *mScene;
+    zip_t *mZipArchive{nullptr};
+    const aiScene *mScene{nullptr};
     std::ostringstream mModelOutput;
     std::ostringstream mRelOutput;
     std::ostringstream mContentOutput;
     std::vector<unsigned int> mBuildItems;
     std::vector<OpcPackageRelationship*> mRelations;
 };
-
 
 } // Namespace D3MF
 } // Namespace Assimp
