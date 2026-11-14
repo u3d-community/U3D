@@ -385,7 +385,7 @@ const char **Script::GetEnumValues(int asTypeID)
     enumValues_[asTypeID].Resize(count + 1);
     for (unsigned i = 0; i < count; ++i)
     {
-        int val = -1;
+        asINT64 val = -1;
         const char* name = type->GetEnumValueByIndex(i,&val);
         if ((unsigned)val >= count)// use unsigned for val so negative values will be flagged as invalid
         {

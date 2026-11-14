@@ -642,7 +642,7 @@ void Script::DumpAPI(DumpMode mode, const String& sourceTree)
 
         for (unsigned j = 0; j < enumType->GetEnumValueCount(); ++j)
         {
-            int value = 0;
+            asINT64 value = 0;
             const char* name = enumType->GetEnumValueByIndex(j, &value);
             OutputAPIRow(mode, String(name), false, ",");
         }
