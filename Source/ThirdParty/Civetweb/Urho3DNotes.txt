@@ -1,0 +1,16 @@
+URL: https://github.com/civetweb/civetweb
+Date: 02.12.2026
+https://github.com/civetweb/civetweb/releases/tag/v1.16
+
+Files taken: include/civetweb.h, src/civetweb.c and the src/*.inl files it includes
+for the Urho3D configuration (md5, sort, match, response, handle_form, openssl_dl).
+
+Urho3D modifications, all in src/civetweb.c:
+1. fseeko/ftello fall back to fseek/ftell on Android API < 24.
+2. in_port_t typedef also applies when only __ANDROID__ is defined.
+3. MinGW always uses the bundled clock_gettime() implementation to avoid a pthread dependency.
+4. mg_atomic_inc/mg_atomic_dec cast to LONG* on 32-bit Windows (GCC 14 MinGW rejects the implicit conversion).
+5. macOS client connections create their mutex with default attributes.
+
+Upstream 1.16 covers the former Apple clock_gettime, timespec and DEBUG_ASSERT patches.
+CMakeLists.txt defines OPENSSL_API_1_1 for URHO3D_SSL_DYNAMIC too, as 1.16 requires an API version.

@@ -66,6 +66,7 @@ setup_library ()
 # Link OpenSSL libraries
 if (URHO3D_SSL)
     if (URHO3D_SSL_DYNAMIC)
+        add_definitions(-DOPENSSL_API_1_1)
         # Unix systems can define the dynamic library names to load
         if (UNIX AND NOT DARWIN)
             add_definitions(-DCRYPTO_LIB="libcrypto.so")
