@@ -24,7 +24,10 @@
 set (TARGET_NAME LibCpuId)
 
 # Define preprocessor macros
-add_definitions (-DVERSION="0.4.0+")
+add_definitions (-DVERSION="0.8.2")
+if (UNIX)
+    add_definitions (-D_GNU_SOURCE)
+endif ()
 if (HAVE_STDINT_H)
     add_definitions (-DHAVE_STDINT_H)
 endif ()

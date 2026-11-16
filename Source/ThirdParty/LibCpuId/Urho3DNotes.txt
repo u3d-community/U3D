@@ -1,0 +1,6 @@
+URL: https://github.com/anrieff/libcpuid
+Date: 02.12.2026
+https://github.com/anrieff/libcpuid/releases/tag/v0.8.2
+
+Files taken from libcpuid/: *.c, *.h, masm-x64.asm.
+No source modifications. CMakeLists.txt defines _GNU_SOURCE on UNIX like upstream.
