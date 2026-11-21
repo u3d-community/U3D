@@ -1,0 +1,11 @@
+URL: https://github.com/LuaJIT/LuaJIT
+Date: 02.12.2026
+Latest commit (v2.1 branch): https://github.com/LuaJIT/LuaJIT/commit/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+
+Urho3D modifications:
+1. src/luajit.h is src/luajit_rolling.h with the 'DO NOT USE luajit_rolling.h' #error commented out.
+2. src/lua.h, src/lj_api.c: added lua_getmainthread().
+3. src/lauxlib.h: added luaL_reg alias for luaL_Reg.
+4. src/lj_err.c: commented out the 'Broken build system' #error.
+5. src/lj_frame.h, src/vm_x64.dasc, src/vm_x86.dasc: always save r12/r13 (https://github.com/LuaJIT/LuaJIT/issues/1311).
+6. src/host/CMakeLists.txt and CMakeLists.txt replace the upstream Makefiles.

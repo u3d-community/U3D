@@ -1,6 +1,6 @@
 /*
 ** SINK: Allocation Sinking and Store Sinking.
-** Copyright (C) 2005-2025 Mike Pall. See Copyright Notice in luajit.h
+** Copyright (C) 2005-2026 Mike Pall. See Copyright Notice in luajit.h
 */
 
 #define lj_opt_sink_c
@@ -101,6 +101,12 @@ static void sink_mark_ins(jit_State *J)
       break;
       }
 #if LJ_HASFFI
+    case IR_CNEW:
+      if (ir->op2 >= REF_FIRST) {  /* Don't sink non-constant-sized VLA/VLS. */
+	irt_setmark(IR(ir->op2)->t);
+	irt_setmark(ir->t);
+      }
+      break;
     case IR_CNEWI:
       if (irt_isphi(ir->t) &&
 	  (!sink_checkphi(J, ir, ir->op2) ||
