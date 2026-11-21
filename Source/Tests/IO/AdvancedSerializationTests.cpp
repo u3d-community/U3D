@@ -111,7 +111,7 @@ TEST_CASE("Raw and streaming compression round trip", "[IO]")
     REQUIRE(compressedSize <= compressed.Size());
 
     PODVector<unsigned char> restored(source.Size());
-    REQUIRE(DecompressData(restored.Buffer(), compressed.Buffer(), restored.Size()) == compressedSize);
+    REQUIRE(DecompressData(restored.Buffer(), compressed.Buffer(), compressedSize, restored.Size()) == source.Size());
     REQUIRE(std::memcmp(source.Buffer(), restored.Buffer(), source.Size()) == 0);
 
     VectorBuffer input(source);
