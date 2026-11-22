@@ -1,0 +1,6 @@
+URL: https://github.com/zeux/pugixml
+Date: 02.12.2026
+https://github.com/zeux/pugixml/releases/tag/v1.16
+
+Urho3D modifications:
+1. src/pugiconfig.hpp: PUGIXML_NO_EXCEPTIONS is defined.
