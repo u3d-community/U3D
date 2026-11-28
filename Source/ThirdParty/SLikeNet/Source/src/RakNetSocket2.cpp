@@ -7,7 +7,7 @@
  *  of patent rights can be found in the RakNet Patents.txt file in the same directory.
  *
  *
- *  Modified work: Copyright (c) 2017-2018, SLikeSoft UG (haftungsbeschränkt)
+ *  Modified work: Copyright (c) 2017-2020, SLikeSoft UG (haftungsbeschränkt)
  *
  *  This source code was modified by SLikeSoft. Modifications are licensed under the MIT-style
  *  license found in the license.txt file in the root directory of this source tree.
@@ -111,10 +111,6 @@ RNS2EventHandler * RakNetSocket2::GetEventHandler(void) const {return eventHandl
 void RakNetSocket2::DomainNameToIP( const char *domainName, char ip[65] ) {
 #if defined(WINDOWS_STORE_RT)
 	return RNS2_WindowsStore8::DomainNameToIP( domainName, ip );
-#elif defined(__native_client__)
-	return DomainNameToIP_Berkley( domainName, ip );
-#elif defined(_WIN32)
-	return DomainNameToIP_Berkley( domainName, ip );
 #else
 	return DomainNameToIP_Berkley( domainName, ip );
 #endif
@@ -296,8 +292,8 @@ RNS2BindResult RNS2_Berkley::BindShared( RNS2_BerkleyBindParameters *bindParamet
 
 	/*
 #if defined(__APPLE__)
-	const CFSocketContext   context = { 0, this, NULL, NULL, NULL };
-	_cfSocket = CFSocketCreateWithNative(NULL, rns2Socket, kCFSocketReadCallBack, SocketReadCallback, &context);
+	const CFSocketContext   context = { 0, this, nullptr, nullptr, nullptr };
+	_cfSocket = CFSocketCreateWithNative(nullptr, rns2Socket, kCFSocketReadCallBack, SocketReadCallback, &context);
 #endif
 	*/
 
@@ -319,7 +315,7 @@ unsigned RNS2_Berkley::RecvFromLoopInt(void)
 	{
 		RNS2RecvStruct *recvFromStruct;
 		recvFromStruct=binding.eventHandler->AllocRNS2RecvStruct(_FILE_AND_LINE_);
-		if (recvFromStruct != NULL)
+		if (recvFromStruct != nullptr)
 		{
 			recvFromStruct->socket=this;
 			RecvFromBlocking(recvFromStruct);

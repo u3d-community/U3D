@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2016, SLikeSoft UG (haftungsbeschränkt)
+ *  Copyright (c) 2016-2019, SLikeSoft UG (haftungsbeschränkt)
  *
  *  This source code is licensed under the MIT-style license found in the
  *  license.txt file in the root directory of this source tree.
@@ -58,6 +58,7 @@ errno_t mbstowcs_s(size_t *pReturnValue, wchar_t *wcstr, size_t sizeInWords, con
 int sprintf_s(char *buffer, size_t sizeOfBuffer, const char *format, ...);
 errno_t strcat_s(char *strDestination, size_t numberOfElements, const char *strSource);
 errno_t strcpy_s(char* strDestination, size_t numberOfElements, const char *strSource);
+errno_t strerror_s(char* buffer, size_t numberOfElements, int errnum);
 errno_t strncat_s(char *strDest, size_t numberOfElements, const char *strSource, size_t count);
 errno_t strncpy_s(char *strDest, size_t numberOfElements, const char *strSource, size_t count);
 errno_t wcscat_s(wchar_t *strDestination, size_t numberOfElements, const wchar_t *strSource);
@@ -87,6 +88,11 @@ template<size_t BufferSize> errno_t strcat_s(char (&strDestination)[BufferSize],
 template<size_t BufferSize> errno_t strcpy_s(char (&strDestination)[BufferSize], const char* strSource)
 {
     return strcpy_s(strDestination, BufferSize, strSource);
+}
+
+template<size_t BufferSize> errno_t strerror_s(char(&buffer)[BufferSize], int errnum)
+{
+	return strerror_s(buffer, BufferSize, errnum);
 }
 
 template<size_t BufferSize> errno_t strncat_s(char(&strDest)[BufferSize], const char *strSource, size_t count)

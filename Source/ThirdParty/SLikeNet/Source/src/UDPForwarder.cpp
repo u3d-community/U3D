@@ -7,7 +7,7 @@
  *  of patent rights can be found in the RakNet Patents.txt file in the same directory.
  *
  *
- *  Modified work: Copyright (c) 2016-2017, SLikeSoft UG (haftungsbeschränkt)
+ *  Modified work: Copyright (c) 2016-2020, SLikeSoft UG (haftungsbeschränkt)
  *
  *  This source code was modified by SLikeSoft. Modifications are licensed under the MIT-style
  *  license found in the license.txt file in the root directory of this source tree.
@@ -34,6 +34,9 @@
 #ifndef _T
 #define _T(x) (x)
 #endif
+#include <sys/types.h>  // used for getaddrinfo()
+#include <sys/socket.h> // used for getaddrinfo()
+#include <netdb.h>      // used for getaddrinfo()
 #endif
 
 #ifndef INVALID_SOCKET
@@ -237,8 +240,8 @@ void UDPForwarder::RecvFrom(SLNet::TimeMS curTime, ForwardEntry *forwardEntry)
 		{
 			LPTSTR messageBuffer;
 			FormatMessage( FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
-				NULL, dwIOError, MAKELANGID( LANG_NEUTRAL, SUBLANG_DEFAULT ),  // Default language
-				( LPTSTR ) & messageBuffer, 0, NULL );
+				nullptr, dwIOError, MAKELANGID( LANG_NEUTRAL, SUBLANG_DEFAULT ),  // Default language
+				( LPTSTR ) & messageBuffer, 0, nullptr);
 			// something has gone wrong here...
 			RAKNET_DEBUG_TPRINTF( _T("recvfrom failed:Error code - %lu\n%s"), dwIOError, messageBuffer );
 
@@ -496,7 +499,7 @@ void UDPForwarder::UpdateUDPForwarder(void)
 				else
 					getaddrinfo(sfis->forceHostAddress.C_String(), "0", &hints, &servinfo);
 
-				for (aip = servinfo; aip != NULL; aip = aip->ai_next)
+				for (aip = servinfo; aip != nullptr; aip = aip->ai_next)
 				{
 					// Open socket. The address type depends on what
 					// getaddrinfo() gave us.
