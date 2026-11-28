@@ -1,0 +1,6 @@
+URL: https://www.sqlite.org
+Date: 02.12.2026
+https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
+
+No source modifications. CMakeLists.txt links the sqlite3 shell against libm on non-Windows,
+as shell.c calls ceil() which is not inlined in Debug builds.
