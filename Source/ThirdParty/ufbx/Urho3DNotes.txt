@@ -1,0 +1,5 @@
+URL: https://github.com/ufbx/ufbx
+Date: 02.12.2026
+https://github.com/ufbx/ufbx/releases/tag/v0.23.1
+
+No source modifications.
