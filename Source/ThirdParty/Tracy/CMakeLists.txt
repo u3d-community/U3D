@@ -27,7 +27,7 @@ set (TARGET_NAME Tracy)
 add_definitions (-DTRACY_ENABLE=1)
 
 if (MINGW)
-    add_definitions (-D_WIN32_WINNT=0x601)
+    add_definitions (-DWINVER=0x0A00 -D_WIN32_WINNT=0x0A00)
 endif ()
 
 if (URHO3D_LIB_TYPE STREQUAL SHARED)

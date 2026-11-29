@@ -1,1 +1,7 @@
-https://github.com/wolfpld/tracy/releases/tag/v0.7.6
+URL: https://github.com/wolfpld/tracy
+Date: 02.12.2026
+https://github.com/wolfpld/tracy/releases/tag/v0.15.0
+
+The contents of public/ are vendored here (TracyClient.cpp, client, common, libbacktrace, tracy).
+No source modifications. CMakeLists.txt sets WINVER/_WIN32_WINNT to 0x0A00 on MinGW like upstream.
+The Tracy profiler used to connect must be version 0.15.0.
