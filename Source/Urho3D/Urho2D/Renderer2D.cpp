@@ -413,6 +413,14 @@ static inline bool CompareSourceBatch2Ds(const SourceBatch2D* lhs, const SourceB
     if (lhs->material_ != rhs->material_)
         return lhs->material_->GetNameHash() < rhs->material_->GetNameHash();
 
+    unsigned lhsNodeID = lhs->owner_->GetNode()->GetID();
+    unsigned rhsNodeID = rhs->owner_->GetNode()->GetID();
+    if (lhsNodeID != rhsNodeID)
+        return lhsNodeID < rhsNodeID;
+
+    if (lhs->owner_ != rhs->owner_)
+        return lhs->owner_->GetID() < rhs->owner_->GetID();
+
     return lhs < rhs;
 }
 
