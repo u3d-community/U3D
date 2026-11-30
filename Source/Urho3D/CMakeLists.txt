@@ -130,6 +130,9 @@ if (URHO3D_SSL)
         add_definitions (-DURHO3D_SSL_DYNAMIC)
     endif ()
 endif ()
+if (URHO3D_FORCE_AS_MAX_PORTABILITY)
+    add_definitions (-DAS_MAX_PORTABILITY)
+endif ()
 
 # Define source files
 foreach (DIR IK Navigation Network Physics Physics2D Urho2D WebP)
@@ -642,10 +645,6 @@ if (URHO3D_SCP_TO_TARGET)
     # Ensure SCP is the last command
     add_custom_command (TARGET ${TARGET_NAME} POST_BUILD COMMAND scp $<TARGET_FILE:${TARGET_NAME}> ${URHO3D_SCP_TO_TARGET} || exit 0
         COMMENT "Scp-ing Urho3D library to target system")
-endif ()
-
-if (URHO3D_FORCE_AS_MAX_PORTABILITY)
-    add_definitions (-DAS_MAX_PORTABILITY)
 endif ()
 
 # Symlink/copy html shell for use by downstream projects
