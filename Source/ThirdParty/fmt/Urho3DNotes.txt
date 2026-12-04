@@ -1,3 +1,6 @@
 URL: https://github.com/fmtlib/fmt
-Date: 10.03.2025
-https://github.com/fmtlib/fmt/commit/77c0fc07d912ead06aaf9f2aaa5611a29139779e
+Date: 02.12.2026
+https://github.com/fmtlib/fmt/releases/tag/12.2.1
+
+Urho3D modifications:
+1. include/fmt/format.h: FMT_HEADER_ONLY is defined to fix issues with the shared library build.
