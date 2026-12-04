@@ -1,6 +1,6 @@
 URL: https://gitlab.freedesktop.org/freetype/freetype
-Date: 06.09.2026
-https://github.com/freetype/freetype/releases/tag/VER-2-14-3
+Date: 02.12.2026
+https://github.com/freetype/freetype/releases/tag/VER-2-15-0
 
 Urho3D modifications, all in src/gzip/, to keep FreeType bundled zlib from
 clashing with the one Assimp bundles in contrib/zlib:
@@ -9,3 +9,4 @@ clashing with the one Assimp bundles in contrib/zlib:
 2. zutil.h: the diagnostic function block is #if 0 rather than ZLIB_DEBUG.
 3. zutil.c: the z_verbose and z_error definitions are #if 0 rather than
    ZLIB_DEBUG.
+CMakeLists.txt also builds the new src/hvf driver.
