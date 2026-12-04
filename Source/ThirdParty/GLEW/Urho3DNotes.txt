@@ -1,0 +1,8 @@
+URL: https://github.com/nigels-com/glew
+Date: 02.12.2026
+https://github.com/nigels-com/glew/releases/tag/glew-2.3.1
+
+Files taken from the release archive: src/glew.c, include/GL/glew.h, glxew.h, wglew.h, LICENSE.txt.
+Urho3D modifications:
+1. glew.c, glxew.h: headers are included without the GL/ prefix.
+2. glew.c: glewExperimental is enabled on OpenGL 3.2+ contexts in glewContextInit().
