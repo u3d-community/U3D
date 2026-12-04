@@ -13,32 +13,123 @@ If you require a more detailed list on the changes, please refer to the
 Subversion repository history at: https://www.slikesoft.com/svn/slikenet/
 
 version 0.2.0 (xx-xx-xxxx xx:xx UTC)
-*** This release satisfies/processes 3 complete 3 partial GitHub pull requests
+*** This release satisfies/processes 5 complete 3 partial GitHub pull requests
 *** This release resolves 1 user reported issue (1 completely)
 General:
   * extended supported compilers to VS 2017 15.4.1 (#163)
-  * several smaller changes, fixes, and code cleanup (#130, #136, #181 - SLNET_28/SLNET_30)
+  * make use of C++11 nullptr-keyword (#281)
+  * several smaller changes, fixes, and code cleanup (#130 - SLNET_50/SLNET_52, #136, #181 - SLNET_28/SLNET_30)
+  * documentation updates (#130, #160, #189, #222, #257)
 Core:
+  HTTPConnection2:
+    * fixed memory leak upon destruction (#259 - SLNET_44)
   RakNetSocket2:
     * revised RakNetSocket2::GetMyIP() to determine own IPs more reliably (f.e. on OSX) (#217 - SLNET_36)
+    * fixed RakNetSocket2::DomainNameToIP() not retrieving the proper IP (#260 - SLNET_45)
   RakPeer:
     * improve handling of disconnecting peers (#123 - SLNET_16)
   ReliabilityLayer:
     * fixed case where larger bitstreams/packets would be corrupted on the receiver's side (#177 - LARKU_2/SLNET_28/SLNET_30)
     * provide means to ensure sending outstanding ACKs (#123 - SLNET_16)
+  ReplicaManager3:
+    * fixed multiple threading issues, with using ReplicaManager3 (#248)
   WindowsStore8:
     * some minor code tweaks (#195 - RAKNET_96)
+Extensions:
+  Swig:
+    + added prebuilt C# bindings and integrated C# wrappers in prebuild DLLs (#157)
 Samples:
   General:
+    * use the free SLikeSoft NAT punchthrough service as a default throughout the samples (#173)
     * add validation for user provided port numbers/number of connections throughout applicable samples (#145)
+  NAT Punchthrough:
+    * allow specifying the IP address(es) to be used via the command line (#257)
+    * report the actual used IP address(es) and whether single or dual IP address mode is running (#257)
+    * improve error reporting in case of startup issues (#257)
+3rd Part Libraries:
+  OpenSSL:
+    * updated bundled version to 1.0.2i (#3)
 Building:
   General:
+    * all libs build with runtime type information by default (#130)
+    * enabled security checks in non retail builds (#130)
     * change projects to consistently use warning level 4 in all configurations with Visual Studio (#128, #129, #135, #137, #138, #139, #140, #142, #144, #146, #147, #149, #151, #152, #153, #154, #155, #162)
   CMake:
-    * changed default install location for SLikeNet to CMAKE_INSTALL_PREFIX-based include/lib directories (#54 - RAKNET_29, #67 - RAKNET_41)
-    * small tweaks/improvements to CMake files (#130)
+    * changed the project names from RakNetXXXX -> SLikeNetXXXX (#222)
+    * changed default install location for SLikeNet to CMAKE_INSTALL_PREFIX-based include/lib directories (#54 - RAKNET_29, #67 - RAKNET_41, #222)
+    * changed default library names on Linux/OSX to use libslikenet.so / libslikenet.a and create related symlinks (#189 - RAKNET_86)
+    * changed install target directory for include files to use include/slikenet (instead of include/raknet) (#222)
+    * changed default configuration to build the retail version instead of the release one (#222)
+    * added project version number (#222)
+    * renamed options from RAKENET_XXXX -> SLIKENET_XXXX (#222)
+    * removed obsolete RAKNET_INCLUDE_DIRS variable (#130)
+    * removed obsolete RAKNET_GENERATE_INCLUDE_ONLY_DIR option (#222)
+    * small tweaks/improvements to CMake files (#130, #222)
   iOS:
     * updated file name reference in XCode project (#188 - RAKNET_84)
+  OpenSSL:
+    + add debug and 64-bit flavors for OpenSSL (#254)
+    * added support for version 1.0.0e-1.0.2i (#3)
+    * changed directory structure of bundled openssl files (#253)
+    * several smaller changes (#253)
+  Swig:
+    + added support to build C# bindings in RakNet compatibility mode (#158)
+    + added support for 64-bit, Unicode, and Retail configurations (#157)
+    * restored support to build C# bindings (#157)
+    * consolidated separate MakeSwigWithExtras scripts into MakeSwig scripts (#157)
+    * raised supported SWIG version to 2.0.12 (#159)
+    * fixed errors when generating C# files if output directories don't exist (#193 - SLNET_37/RAKNET_93)
+    * fixed build error building the C# shared library with MySQL Autopatcher support on Linux (#244)
+    * fixed error when building shared library with C# integration (#243)
+    * removed unnecessary shipped SWIG include file "arrays_csharp.i" (#224)
+    * countless of other related improvements/changes (too many to list here) (#157)
+
+version 0.1.3 (23-08-2019 21:00 UTC)
+*** This release resolves 2 user reported issue (2 completely)
+*** This release contains security fixes - overall CVSS score: 7.1
+General:
+  * several smaller changes, fixes, and code cleanup (#236, #238, #269)
+  * documentation updates (#269)
+  * updated changelog entries related to security issues in previous versions (#269)
+Core:
+  General:
+    * fixed NonNumericHostString() incorrectly identifying numeric as non-numeric addresses (#262)
+  BitStream:
+    * SECURITY: fixed BitStream::GetNumberOfUnreadBits() returning an incorrect value, if the readOffset exceeds the number of used bits (#278 - CVSS score: 7.1)
+    * SECURITY: fixed multiple BitStream::ReadXXX()-methods causing buffer overruns when reading data from the stream (#267, #272 - CVSS score: 7.1)
+    * SECURITY: fixed BitStream::Write() version causing a buffer overrun when reading data from the provided stream (#268 - CVSS score: 7.1)
+  FullyConnectedMesh2:
+    * fixed incorrect delete in FullyConnectedMesh2::Clear() when using a custom allocator (#249)
+  PacketizedTCP:
+    * SECURITY: fixed buffer overrun in PacketizedTCP::SendList() resulting in potential leaking arbitrary data (#221 - CVSS score: n/a)
+  RakNetSocket2:
+    * fixed failure in RNS2_Berkley::BindSharedIPV4() always reporting an "unknown" error on OSX (#258)
+    * fixed RakNetSocket2::DomainNameToIP() failing to resolve the domain name (#264)
+  RakPeer:
+    * fixed crash in RakPeer::GetNumberOfAddresses() when the machine has >= 10 IPs (#261)
+  RakWString:
+    * added missing definition of global +-operator for two RakWStrings (#225)
+  ReplicaManager3:
+    * fixed incorrect delete in ReplicaManager3::Clear() when using a custom allocator (#249)
+  SystemAddress:
+    * fixed multiple issues related to port resolution in hostnames upon construction or through SystemAddress::FromString() (#263 - SLNET_46)
+    * fixed cases where using a hostname to create a system address, calling SystemAddress::FromString(), or SystemAddress::SetBinaryAddress() can fail in IPv4 mode (#264)
+    * fixed localhost not being resolved properly, if set to something other than 127.0.0.1 on the current system (#265)
+  TeamManager:
+    * fixed incorrect delete in TeamManager::Clear() when using a custom allocator (#249)
+Building:
+  General:
+    * fixed some compile errors when enabling IPv6 on Linux/OSX (#220)
+    * fixed compile error when enabling OPENSSL on Linux/OSX (#273)
+  CrashReporter:
+    * fixed compile error when compiling in RAKNET_COMPATIBILITY mode (#223)
+  Lobby2:
+    * fixed compile error when compiling in RAKNET_COMPATIBILITY mode (#223)
+  Swig:
+    * fixed non-working created DLL when using the Visual Studio project (#228)
+    * fixed compile errors in CSharpTestApp (previously called SwigTestApp) (#226)
+    * fixed multiple warnings when generating C# files (#227)
+    * fixed warning when building shared library with C# integration (#242)
 
 version 0.1.2 (05-06-2018 21:00 UTC)
 *** This release satisfies/processes 3 complete and 1 partial GitHub pull request (up to pull request RAKNET_124)
@@ -80,7 +171,7 @@ General:
   * several smaller changes, fixes, and code cleanup (#105, #156, #165 - RAKNET_29)
   * added new chapter about configuring SLikeNet (#105)
   * changed GitHub pull request markers to support pull requests from different GitHub forks (#105)
-  * dropped optional license requirement to notifiy "Mersenne Twister"-algorithm devs due to lack of valid contact information (#105)
+  * dropped optional license requirement to notify "Mersenne Twister"-algorithm devs due to lack of valid contact information (#105)
   * corrected text encoding throughout all files (#116)
   * several small documentation updates (#105, #112 - SLNET_10, #168)
 Core:

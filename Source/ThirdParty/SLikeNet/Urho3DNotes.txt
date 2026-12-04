@@ -1,0 +1,6 @@
+URL: https://github.com/SLikeSoft/SLikeNet
+Date: 02.12.2026
+Latest commit: https://github.com/SLikeSoft/SLikeNet/commit/d5f775d789563a2d505e2afbf99a550d990bb49e
+
+Urho3D modifications: CMakeLists.txt and CmakeIncludes are the Urho3D build. Source patches are marked
+with 'Urho3D' comments (MinGW/Android guards, platform adapters reduced to what Urho3D needs).
