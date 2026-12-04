@@ -1,0 +1,10 @@
+URL: https://github.com/libsdl-org/SDL
+Date: 02.12.2026
+https://github.com/libsdl-org/SDL/releases/tag/release-2.32.10
+
+Urho3D modifications: CMakeLists.txt is the Urho3D build of SDL. Source patches are marked with
+'Urho3D' or 'U3D' comments (Android activity and argument handling, gestures, joystick, iOS app delegate,
+Windows/X11/video fixes, pipewire GCC 14 cast). The Apple framework section of CMakeLists.txt keeps
+the Urho3D EXTRA_LDFLAGS form so CMake 3.24 is not required.
+src/video/SDL_video.c: the renderer cleanup in SDL_DestroyWindow is guarded by !SDL_RENDER_DISABLED,
+as the Urho3D build does not compile src/render when the render subsystem is disabled.
