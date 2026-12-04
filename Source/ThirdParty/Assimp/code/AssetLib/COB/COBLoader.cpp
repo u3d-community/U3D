@@ -2,7 +2,7 @@
 Open Asset Import Library (assimp)
 ----------------------------------------------------------------------
 
-Copyright (c) 2006-2024, assimp team
+Copyright (c) 2006-2026, assimp team
 
 All rights reserved.
 
@@ -45,8 +45,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #ifndef ASSIMP_BUILD_NO_COB_IMPORTER
 
-#include "AssetLib/COB/COBLoader.h"
-#include "AssetLib/COB/COBScene.h"
+#include "COBLoader.h"
+#include "COBScene.h"
 #include "PostProcessing/ConvertToLHProcess.h"
 
 #include <assimp/LineSplitter.h>
@@ -59,9 +59,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <assimp/DefaultLogger.hpp>
 #include <assimp/IOSystem.hpp>
 
+#include <algorithm>
+#include <limits>
 #include <memory>
 
 namespace Assimp {
+
 using namespace Assimp::COB;
 using namespace Assimp::Formatter;
 
@@ -109,8 +112,27 @@ void COBImporter::SetupProperties(const Importer * /*pImp*/) {
 }
 
 // ------------------------------------------------------------------------------------------------
-/*static*/ AI_WONT_RETURN void COBImporter::ThrowException(const std::string &msg) {
+AI_WONT_RETURN void COBImporter::ThrowException(const std::string &msg) {
     throw DeadlyImportError("COB: ", msg);
+}
+
+// ------------------------------------------------------------------------------------------------
+static bool isValidASCIIHeader(const char *head) {
+    ai_assert(head != nullptr);
+
+    if (strncmp(head, "Caligari ", 9) != 0) {
+        COBImporter::ThrowException("Could not found magic id: `Caligari`");
+    }
+
+    if (strncmp(&head[9], "V00.", 4) != 0) {
+        COBImporter::ThrowException("Could not found Version tag: `V00.`");
+    }
+    ASSIMP_LOG_INFO("File format tag: ", std::string(head + 9, 6));
+    if (head[16] != 'L') {
+        COBImporter::ThrowException("File is big-endian, which is not supported");
+    }
+
+    return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -126,19 +148,15 @@ void COBImporter::InternReadFile(const std::string &pFile, aiScene *pScene, IOSy
     std::unique_ptr<StreamReaderLE> stream(new StreamReaderLE(file));
 
     // check header
-    char head[32];
-    stream->CopyAndAdvance(head, 32);
-    if (strncmp(head, "Caligari ", 9) != 0) {
-        ThrowException("Could not found magic id: `Caligari`");
-    }
-
-    ASSIMP_LOG_INFO("File format tag: ", std::string(head + 9, 6));
-    if (head[16] != 'L') {
-        ThrowException("File is big-endian, which is not supported");
-    }
+    static constexpr size_t HeaderSize = 32u;
+    char head[HeaderSize] = {};
+    stream->CopyAndAdvance(head, HeaderSize);
 
     // load data into intermediate structures
     if (head[15] == 'A') {
+        if (!isValidASCIIHeader(head)) {
+            ThrowException("Invalid ASCII file header");
+        }
         ReadAsciiFile(scene, stream.get());
     } else {
         ReadBinaryFile(scene, stream.get());
@@ -218,7 +236,7 @@ void ConvertTexture(const std::shared_ptr<Texture> &tex, aiMaterial *out, aiText
 
 // ------------------------------------------------------------------------------------------------
 aiNode *COBImporter::BuildNodes(const Node &root, const Scene &scin, aiScene *fill) {
-    aiNode *nd = new aiNode();
+    auto nd = new aiNode();
     nd->mName.Set(root.name);
     nd->mTransformation = root.transform;
 
@@ -228,7 +246,7 @@ aiNode *COBImporter::BuildNodes(const Node &root, const Scene &scin, aiScene *fi
         const Mesh &ndmesh = (const Mesh &)(root);
         if (ndmesh.vertex_positions.size() && ndmesh.texture_coords.size()) {
 
-            typedef std::pair<const unsigned int, Mesh::FaceRefList> Entry;
+            using Entry = std::pair<const unsigned int, Mesh::FaceRefList>;
             for (const Entry &reflist : ndmesh.temp_map) {
                 { // create mesh
                     size_t n = 0;
@@ -345,7 +363,7 @@ aiNode *COBImporter::BuildNodes(const Node &root, const Scene &scin, aiScene *fi
             }
         }
     } else if (Node::TYPE_LIGHT == root.type) {
-        const Light &ndlight = (const Light &)(root);
+        const auto &ndlight = (const Light &)(root);
         aiLight *outlight = fill->mLights[fill->mNumLights++] = new aiLight();
 
         outlight->mName.Set(ndlight.name);
@@ -372,9 +390,11 @@ aiNode *COBImporter::BuildNodes(const Node &root, const Scene &scin, aiScene *fi
     }
 
     // add children recursively
-    nd->mChildren = new aiNode *[root.temp_children.size()]();
-    for (const Node *n : root.temp_children) {
-        (nd->mChildren[nd->mNumChildren++] = BuildNodes(*n, scin, fill))->mParent = nd;
+    if (!root.temp_children.empty()) {
+        nd->mChildren = new aiNode *[root.temp_children.size()]();
+        for (const Node *n : root.temp_children) {
+            (nd->mChildren[nd->mNumChildren++] = BuildNodes(*n, scin, fill))->mParent = nd;
+        }
     }
 
     return nd;
@@ -439,7 +459,7 @@ void COBImporter::ReadChunkInfo_Ascii(ChunkInfo &out, const LineSplitter &splitt
     out.version = (all_tokens[1][1] - '0') * 100 + (all_tokens[1][3] - '0') * 10 + (all_tokens[1][4] - '0');
     out.id = strtoul10(all_tokens[3]);
     out.parent_id = strtoul10(all_tokens[5]);
-    out.size = strtol10(all_tokens[7]);
+    out.size = strtoul10(all_tokens[7]);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -454,7 +474,12 @@ void COBImporter::UnsupportedChunk_Ascii(LineSplitter &splitter, const ChunkInfo
         // head line of the next chunk. That's fine, but the caller is going
         // to call ++ on `splitter`, which we need to swallow to avoid
         // missing the next line.
-        splitter.get_stream().IncPtr(nfo.size);
+        StreamReaderLE &stream = splitter.get_stream();
+        if (const size_t rem = stream.GetRemainingSizeToLimit(); static_cast<size_t>(nfo.size) > rem) {
+            stream.SkipToReadLimit();
+        } else {
+            stream.SetPtr(stream.GetPtr() + nfo.size);
+        }
         splitter.swallow_next_increment();
     } else {
         ThrowException(error);
@@ -826,7 +851,11 @@ void COBImporter::UnsupportedChunk_Binary(StreamReaderLE &reader, const ChunkInf
     // we can recover if the chunk size was specified.
     if (nfo.size != static_cast<unsigned int>(-1)) {
         ASSIMP_LOG_ERROR(error);
-        reader.IncPtr(nfo.size);
+        if (const size_t rem = reader.GetRemainingSizeToLimit(); static_cast<size_t>(nfo.size) > rem) {
+            reader.SkipToReadLimit();
+        } else {
+            reader.SetPtr(reader.GetPtr() + nfo.size);
+        }
     } else
         ThrowException(error);
 }
@@ -836,18 +865,24 @@ void COBImporter::UnsupportedChunk_Binary(StreamReaderLE &reader, const ChunkInf
 class chunk_guard {
 public:
     chunk_guard(const COB::ChunkInfo &nfo, StreamReaderLE &reader) :
-            nfo(nfo), reader(reader), cur(reader.GetCurrentPos()) {
+            nfo(nfo),
+            reader(reader),
+            start(reader.GetPtr()),
+            rem(reader.GetRemainingSizeToLimit()) {
         // empty
     }
 
     ~chunk_guard() {
         // don't do anything if the size is not given
         if (nfo.size != static_cast<unsigned int>(-1)) {
-            try {
-                reader.IncPtr(static_cast<int>(nfo.size) - reader.GetCurrentPos() + cur);
-            } catch (const DeadlyImportError &) {
-                // out of limit so correct the value
-                reader.IncPtr(reader.GetReadLimit());
+            if (static_cast<size_t>(nfo.size) > rem) {
+                reader.SkipToReadLimit();
+            } else {
+                try {
+                    reader.SetPtr(start + nfo.size);
+                } catch (...) {
+                    reader.SkipToReadLimit();
+                }
             }
         }
     }
@@ -855,7 +890,8 @@ public:
 private:
     const COB::ChunkInfo &nfo;
     StreamReaderLE &reader;
-    long cur;
+    int8_t *start;
+    size_t rem;
 };
 
 // ------------------------------------------------------------------------------------------------
@@ -895,10 +931,14 @@ void COBImporter::ReadBinaryFile(Scene &out, StreamReaderLE *reader) {
             ReadUnit_Binary(out, *reader, nfo);
         } else if (type == "OLay") {
             // ignore layer index silently.
-            if (nfo.size != static_cast<unsigned int>(-1)) {
-                reader->IncPtr(nfo.size);
-            } else
+            if (nfo.size == static_cast<unsigned int>(-1)) {
                 return UnsupportedChunk_Binary(*reader, nfo, type.c_str());
+            }
+            if (const size_t rem = reader->GetRemainingSizeToLimit(); static_cast<size_t>(nfo.size) > rem) {
+                reader->SkipToReadLimit();
+            } else {
+                reader->SetPtr(reader->GetPtr() + nfo.size);
+            }
         } else if (type == "END ") {
             return;
         } else {
@@ -1168,6 +1208,6 @@ void COBImporter::ReadUnit_Binary(COB::Scene &out, StreamReaderLE &reader, const
     ASSIMP_LOG_WARN("`Unit` chunk ", nfo.id, " is a child of ", nfo.parent_id, " which does not exist");
 }
 
-}
+} // namespace Assimp
 
 #endif // ASSIMP_BUILD_NO_COB_IMPORTER

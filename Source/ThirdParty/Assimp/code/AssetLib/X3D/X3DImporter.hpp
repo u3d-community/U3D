@@ -2,7 +2,7 @@
 Open Asset Import Library (assimp)
 ----------------------------------------------------------------------
 
-Copyright (c) 2006-2024, assimp team
+Copyright (c) 2006-2026, assimp team
 
 All rights reserved.
 
@@ -275,7 +275,9 @@ public:
     /// Also exception can be thrown if trouble will found.
     /// \param [in] pFile - name of file to be parsed.
     /// \param [in] pIOHandler - pointer to IO helper object.
-    void ParseFile(const std::string &pFile, IOSystem *pIOHandler);
+    void ParseFile(const std::string &file, IOSystem *pIOHandler);
+    void ParseFile(std::istream &myIstream);
+    void ParseFile(XmlParser &theParser);
     bool CanRead(const std::string &pFile, IOSystem *pIOHandler, bool pCheckSig) const;
     void InternReadFile(const std::string &pFile, aiScene *pScene, IOSystem *pIOHandler);
     const aiImporterDesc *GetInfo() const;
@@ -318,13 +320,29 @@ private:
     void readSphere(XmlNode &node);
 
     // group
-    void startReadGroup(XmlNode &node);
+    /// \brief Parse <Group> tag.
+    /// \param [in] node - xml node to read.
+    /// \return true if node was opened as a group and needs child parsing, false if USE was applied.
+    bool startReadGroup(XmlNode &node);
+    /// \brief Exit <Group> tag.
     void endReadGroup();
-    void startReadStaticGroup(XmlNode &node);
+    /// \brief Parse <StaticGroup> tag.
+    /// \param [in] node - xml node to read.
+    /// \return true if node was opened as a static group and needs child parsing, false if USE was applied.
+    bool startReadStaticGroup(XmlNode &node);
+    /// \brief Exit <StaticGroup> tag.
     void endReadStaticGroup();
-    void startReadSwitch(XmlNode &node);
+    /// \brief Parse <Switch> tag.
+    /// \param [in] node - xml node to read.
+    /// \return true if node was opened as a switch and needs child parsing, false if USE was applied.
+    bool startReadSwitch(XmlNode &node);
+    /// \brief Exit <Switch> tag.
     void endReadSwitch();
-    void startReadTransform(XmlNode &node);
+    /// \brief Parse <Transform> tag.
+    /// \param [in] node - xml node to read.
+    /// \return true if node was opened as a transform and needs child parsing, false if USE was applied.
+    bool startReadTransform(XmlNode &node);
+    /// \brief Exit <Transform> tag.
     void endReadTransform();
 
     // light
