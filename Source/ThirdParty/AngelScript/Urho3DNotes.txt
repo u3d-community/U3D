@@ -1,3 +1,9 @@
-URL: https://github.com/codecat/angelscript-mirror
-Date: 25.11.2022
-Latest commit: https://github.com/codecat/angelscript-mirror/commit/f3f6b6753b4f74f4567c1e8db0e2a6b3ac96bbdb
+URL: https://www.angelcode.com/angelscript
+Date: 02.12.2026
+https://www.angelcode.com/angelscript/sdk/files/angelscript_2.39.0.zip
+
+Files taken from sdk/angelscript: include, source (converted to LF line endings).
+Urho3D modifications:
+1. source/as_callfunc_x64_gcc.cpp: .cfi_def_cfa_register is not emitted on Apple Clang.
+2. source/as_callfunc_x86.cpp: __OPTIMIZE__ is undefined on Clang and GCC.
+3. source/as_compiler.cpp: handle types without an assignment operator are converted to explicit handles.
