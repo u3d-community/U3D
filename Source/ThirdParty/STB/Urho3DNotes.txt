@@ -1,0 +1,11 @@
+URL: https://github.com/nothings/stb
+Date: 02.12.2026
+Latest commit: https://github.com/nothings/stb/commit/6b5799bae8a1fe3792691ef4b72ae26434c3e799
+
+stb_image 2.34, stb_image_write 1.19, stb_rect_pack 1.02, stb_vorbis 1.25.
+stb_vorbis.c is vendored as stb_vorbis.h. deprecated/rrsprintf.h is kept.
+Urho3D modifications:
+1. stb_image.h: tc16 in stbi__parse_png_file is zero-initialized, as GCC reports
+   -Wmaybe-uninitialized for it and Assimp builds with -Werror.
+Assimp code/Common/StbCommon.h also prefixes the new stbi_info2* functions, as Urho3D links its own
+stb_image implementation next to Assimp's.

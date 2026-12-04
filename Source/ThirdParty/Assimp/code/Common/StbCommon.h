@@ -75,6 +75,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define stbi_hdr_to_ldr_scale assimp_stbi_hdr_to_ldr_scale
 #define stbi_image_free assimp_stbi_image_free
 #define stbi_info assimp_stbi_info
+#define stbi_info2 assimp_stbi_info2
+#define stbi_info2_from_callbacks assimp_stbi_info2_from_callbacks
+#define stbi_info2_from_file assimp_stbi_info2_from_file
+#define stbi_info2_from_memory assimp_stbi_info2_from_memory
 #define stbi_info_from_callbacks assimp_stbi_info_from_callbacks
 #define stbi_info_from_file assimp_stbi_info_from_file
 #define stbi_info_from_memory assimp_stbi_info_from_memory
