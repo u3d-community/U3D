@@ -1,0 +1,6 @@
+URL: https://github.com/lz4/lz4
+Date: 02.12.2026
+https://github.com/lz4/lz4/releases/tag/v1.11.1
+
+Files taken from lib/: lz4.c, lz4.h, lz4hc.c, lz4hc.h, LICENSE.
+No source modifications.

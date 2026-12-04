@@ -105,7 +105,7 @@ void ASRegisterGeneratedGlobalFunctions(asIScriptEngine* engine)
     // PODVector<unsigned char> DecodeBase64(String encodedString) | File: ../Core/StringUtils.h
     // Error: type "PODVector<unsigned char>" can not automatically bind
 
-    // unsigned DecompressData(void* dest, const void* src, unsigned destSize) | File: ../IO/Compression.h
+    // unsigned DecompressData(void* dest, const void* src, unsigned srcSize, unsigned destSize) | File: ../IO/Compression.h
     // Error: type "void*" can not automatically bind
 
     // void DecompressImageDXT(unsigned char* rgba, const void* blocks, int width, int height, int depth, CompressedFormat format) | File: ../Resource/Decompress.h

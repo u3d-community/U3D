@@ -47,12 +47,14 @@ unsigned CompressData(void* dest, const void* src, unsigned srcSize)
         return (unsigned)LZ4_compress_HC((const char*)src, (char*)dest, srcSize, LZ4_compressBound(srcSize), 0);
 }
 
-unsigned DecompressData(void* dest, const void* src, unsigned destSize)
+unsigned DecompressData(void* dest, const void* src, unsigned srcSize, unsigned destSize)
 {
-    if (!dest || !src || !destSize)
+    if (!dest || !src || !srcSize || !destSize)
         return 0;
-    else
-        return (unsigned)LZ4_decompress_fast((const char*)src, (char*)dest, destSize);
+    int result = LZ4_decompress_safe((const char*)src, (char*)dest, srcSize, destSize);
+    if (result < 0)
+        return 0;
+    return (unsigned)result;
 }
 
 bool CompressStream(Serializer& dest, Deserializer& src)
@@ -100,7 +102,8 @@ bool DecompressStream(Serializer& dest, Deserializer& src)
     if (src.Read(srcBuffer, srcSize) != srcSize)
         return false;
 
-    LZ4_decompress_fast((const char*)srcBuffer.Get(), (char*)destBuffer.Get(), destSize);
+    if (LZ4_decompress_safe((const char*)srcBuffer.Get(), (char*)destBuffer.Get(), srcSize, destSize) != (int)destSize)
+        return false;
     return dest.Write(destBuffer, destSize) == destSize;
 }
 
