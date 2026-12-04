@@ -1,0 +1,5 @@
+URL: https://github.com/kainjow/Mustache
+Date: 02.12.2026
+https://github.com/kainjow/Mustache/releases/tag/v4.1
+
+No source modifications.
