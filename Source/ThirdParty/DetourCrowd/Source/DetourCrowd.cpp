@@ -19,7 +19,6 @@
 // Modified by Lasse Oorni, Yao Wei Tjong, 1vanK and cosmy1 for Urho3D
 // Updated 12/2022 by WyrdanGames for U3D
 
-#define _USE_MATH_DEFINES
 #include <string.h>
 #include <float.h>
 #include <stdlib.h>
