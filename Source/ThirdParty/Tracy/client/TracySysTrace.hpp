@@ -1,8 +1,15 @@
 #ifndef __TRACYSYSTRACE_HPP__
 #define __TRACYSYSTRACE_HPP__
 
-#if !defined TRACY_NO_SYSTEM_TRACING && ( defined _WIN32 || defined __CYGWIN__ || defined __linux__ )
-#  define TRACY_HAS_SYSTEM_TRACING
+#if !defined TRACY_NO_SYSTEM_TRACING
+#  if defined _WIN32 || defined __linux__
+#    include "../common/TracyWinFamily.hpp"
+#    if !defined TRACY_WIN32_NO_DESKTOP
+#      define TRACY_HAS_SYSTEM_TRACING
+#    endif
+#  elif defined __APPLE__
+#    define TRACY_HAS_SYSTEM_TRACING
+#  endif
 #endif
 
 #ifdef TRACY_HAS_SYSTEM_TRACING
@@ -16,7 +23,7 @@ bool SysTraceStart( int64_t& samplingPeriod );
 void SysTraceStop();
 void SysTraceWorker( void* ptr );
 
-void SysTraceSendExternalName( uint64_t thread );
+void SysTraceGetExternalName( uint64_t thread, const char*& threadName, const char*& name );
 
 }
 

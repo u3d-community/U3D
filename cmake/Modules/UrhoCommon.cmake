@@ -1055,7 +1055,7 @@ macro (define_dependency_libs TARGET)
     # ThirdParty/Tracy external dependency
     if (${TARGET} MATCHES Tracy|Urho3D)
         if (MINGW)
-            list (APPEND LIBS ws2_32 dbghelp advapi32 user32)
+            list (APPEND LIBS ws2_32 dbghelp advapi32 user32 secur32)
         endif ()
     endif ()
 
