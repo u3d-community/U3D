@@ -1,0 +1,8 @@
+URL: https://github.com/icculus/mojoshader
+Date: 02.12.2026
+Latest commit: https://github.com/icculus/mojoshader/commit/ad5dff84830c2863c841f4b1f4e3df78c705b383
+
+Upstream removed the HLSL compiler, assembler and preprocessor; Urho3D only uses MOJOSHADER_parse.
+Urho3D modifications:
+1. mojoshader.h: the mojoshader_version.h include is commented out.
+2. CMakeLists.txt compiles profiles/*.c and disables the Metal profile.
