@@ -57,7 +57,6 @@
 #include "../../UI/Cursor.h"
 #include "../../UI/UI.h"
 #include <emscripten/emscripten.h>
-#include <emscripten/bind.h>
 
 // Emscripten provides even all GL extension functions via static linking. However there is
 // no GLES2-specific extension header at the moment to include instanced rendering declarations,
@@ -72,7 +71,7 @@ extern "C"
 // Helper functions to support emscripten canvas resolution change
 static const Urho3D::Context *appContext;
 
-static void JSCanvasSize(int width, int height, bool fullscreen, float scale)
+extern "C" EMSCRIPTEN_KEEPALIVE void JSCanvasSize(int width, int height, bool fullscreen, float scale)
 {
     URHO3D_LOGINFO("JSCanvasSize: width={} height={} fullscreen={} ui scale={}", width, height, fullscreen, scale);
 
@@ -131,11 +130,6 @@ static void JSCanvasSize(int width, int height, bool fullscreen, float scale)
             }
         }
     }
-}
-
-using namespace emscripten;
-EMSCRIPTEN_BINDINGS(Module) {
-    function("JSCanvasSize", &JSCanvasSize);
 }
 #endif
 

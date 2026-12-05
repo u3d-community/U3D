@@ -46,6 +46,8 @@
 #include <DetourTileCache/DetourTileCacheBuilder.h>
 #include <Recast/Recast.h>
 
+#include <cstddef>
+
 // DebugNew is deliberately not used because the macro 'free' conflicts with DetourTileCache's LinearAllocator interface
 //#include "../DebugNew.h"
 
@@ -195,10 +197,11 @@ struct LinearAllocator : public dtTileCacheAlloc
     {
         if (!buffer)
             return nullptr;
-        if (top + size > capacity)
+        const size_t alignedSize = (size + alignof(std::max_align_t) - 1) & ~(alignof(std::max_align_t) - 1);
+        if (top + alignedSize > capacity)
             return nullptr;
         unsigned char* mem = &buffer[top];
-        top += size;
+        top += alignedSize;
         return mem;
     }
 

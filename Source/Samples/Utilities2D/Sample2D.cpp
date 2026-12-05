@@ -492,6 +492,7 @@ void Sample2D::SaveScene(bool initial)
     String filename = demoFilename_;
     if (!initial)
         filename += "InGame";
+    GetSubsystem<FileSystem>()->CreateDir(GetSubsystem<FileSystem>()->GetProgramDir() + "Data/Scenes");
     File saveFile(context_, GetSubsystem<FileSystem>()->GetProgramDir() + "Data/Scenes/" + filename + ".xml", FILE_WRITE);
     scene_->SaveXML(saveFile);
 }

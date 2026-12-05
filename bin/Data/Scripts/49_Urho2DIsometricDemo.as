@@ -13,6 +13,9 @@
 
 void Start()
 {
+    // Set filename for load/save functions
+    demoFilename = "Isometric2D";
+
     // Execute the common startup for samples
     SampleStart();
 

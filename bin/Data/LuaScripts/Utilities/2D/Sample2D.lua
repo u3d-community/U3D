@@ -403,6 +403,7 @@ function SaveScene(initial)
         filename = demoFilename .. "InGame"
     end
 
+    fileSystem:CreateDir(fileSystem:GetProgramDir() .. "Data/Scenes")
     scene_:SaveXML(fileSystem:GetProgramDir() .. "Data/Scenes/" .. filename .. ".xml")
 end
 

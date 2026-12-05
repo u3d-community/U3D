@@ -1,5 +1,6 @@
 #ifdef COMPILEPS
 const float PI = 3.14159265;
+const int MaxBlurKernelHalfSize = 16;
 
 vec2 Noise(vec2 coord)
 {
@@ -27,8 +28,11 @@ vec4 GaussianBlur(int blurKernelSize, vec2 blurDir, vec2 blurRadius, float sigma
     gaussCoeffSum += gaussCoeff.x;
     gaussCoeff.xy *= gaussCoeff.yz;
 
-    for (int i = 1; i <= blurKernelSizeHalfSize; i++)
+    for (int i = 1; i <= MaxBlurKernelHalfSize; i++)
     {
+        if (i > blurKernelSizeHalfSize)
+            break;
+
         avgValue += texture2D(texSampler, texCoord - float(i) * blurVec) * gaussCoeff.x;
         avgValue += texture2D(texSampler, texCoord + float(i) * blurVec) * gaussCoeff.x;
 
