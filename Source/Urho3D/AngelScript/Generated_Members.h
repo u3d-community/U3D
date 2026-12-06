@@ -22879,9 +22879,10 @@ template <class T> void RegisterMembers_SoundSource3D(asIScriptEngine* engine, c
     engine->RegisterObjectMethod(className, "float GetOuterAngle() const", AS_METHODPR(T, GetOuterAngle, () const, float), AS_CALL_THISCALL);
     engine->RegisterObjectMethod(className, "float get_outerAngle() const", AS_METHODPR(T, GetOuterAngle, () const, float), AS_CALL_THISCALL);
 
-    // float SoundSource3D::RollAngleoffFactor() const
-    engine->RegisterObjectMethod(className, "float RollAngleoffFactor() const", AS_METHODPR(T, RollAngleoffFactor, () const, float), AS_CALL_THISCALL);
-    engine->RegisterObjectMethod(className, "float get_rolloffFactor() const", AS_METHODPR(T, RollAngleoffFactor, () const, float), AS_CALL_THISCALL);
+    // float SoundSource3D::GetRolloffFactor() const
+    engine->RegisterObjectMethod(className, "float GetRolloffFactor() const", AS_METHODPR(T, GetRolloffFactor, () const, float), AS_CALL_THISCALL);
+    engine->RegisterObjectMethod(className, "float get_rolloffFactor() const", AS_METHODPR(T, GetRolloffFactor, () const, float), AS_CALL_THISCALL);
+    engine->RegisterObjectMethod(className, "float RollAngleoffFactor() const", AS_METHODPR(T, GetRolloffFactor, () const, float), AS_CALL_THISCALL);
 
     // void SoundSource3D::SetAngleAttenuation(float innerAngle, float outerAngle)
     engine->RegisterObjectMethod(className, "void SetAngleAttenuation(float, float)", AS_METHODPR(T, SetAngleAttenuation, (float, float), void), AS_CALL_THISCALL);

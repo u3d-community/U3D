@@ -15,7 +15,8 @@ class SoundSource3D : public SoundSource
     float GetFarDistance() const;
     float GetInnerAngle() const;
     float GetOuterAngle() const;
-    float RollAngleoffFactor() const;
+    float GetRolloffFactor() const;
+    float GetRolloffFactor @ RollAngleoffFactor() const;
 
     tolua_property__get_set float nearDistance;
     tolua_property__get_set float farDistance;
@@ -23,5 +24,3 @@ class SoundSource3D : public SoundSource
     tolua_property__get_set float outerAngle;
     tolua_property__get_set float rolloffFactor;
 };
-
-$#define GetRolloffFactor RollAngleoffFactor

@@ -27471,6 +27471,7 @@ ResourceRef GetObjectAnimationAttr() const;
 float GetOuterAngle() const;
 float GetPanning() const;
 int GetPositionAttr() const;
+float GetRolloffFactor() const;
 Scene GetScene() const;
 Sound GetSound() const;
 ResourceRef GetSoundAttr() const;
