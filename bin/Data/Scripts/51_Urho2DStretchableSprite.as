@@ -131,7 +131,7 @@ void HandleUpdate(StringHash eventType, VariantMap& eventData)
 
 void OnKeyUp(StringHash eventType, VariantMap& eventData)
 {
-    int key = eventData["Key"].GetInt();
+    uint key = eventData["Key"].GetUInt();
 
     if(key == KEY_TAB)
     {

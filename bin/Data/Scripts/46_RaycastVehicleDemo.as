@@ -201,7 +201,7 @@ void HandleUpdate(StringHash eventType, VariantMap& eventData)
             // After loading we have to reacquire the vehicle scene node, as it has been recreated
             // Simply find by name as there's only one of them
             Array<Node@>@ vehicles = scene_.GetChildrenWithTag("vehicle");
-            for (int i = 0; i < vehicles.length; i++)
+            for (uint i = 0; i < vehicles.length; i++)
             {
                 Vehicle@ vehicleData = cast<Vehicle>(vehicles[i].scriptObject);
                 vehicleData.CreateEmitters();
@@ -313,14 +313,14 @@ class Vehicle:ScriptObject
         // Back right
         connectionPoints.Push(Vector3(wheelX, connectionHeight, -2.5f + wheelRadius * 2.0f));
         const Color LtBrown(0.972f, 0.780f, 0.412f);
-        for (int id = 0; id < connectionPoints.length; id++)
+        for (uint id = 0; id < connectionPoints.length; id++)
         {
             Node@ wheelNode = scene_.CreateChild();
             Vector3 connectionPoint = connectionPoints[id];
             // Front wheels are at front (z > 0)
             // back wheels are at z < 0
             // Setting rotation according to wheel position
-            bool isFrontWheel = connectionPoints[id].z > 0.0f;
+            isFrontWheel = connectionPoints[id].z > 0.0f;
             wheelNode.rotation = (connectionPoint.x >= 0.0 ? Quaternion(0.0f, 0.0f, -90.0f) : Quaternion(0.0f, 0.0f, 90.0f));
             wheelNode.worldPosition = (node.worldPosition + node.worldRotation * connectionPoints[id]);
             wheelNode.scale = Vector3(1.0f, 0.65f, 1.0f);

@@ -69,7 +69,7 @@ void Start()
         "21"
     };
     CreateMenu("UI::SetFontSubpixelThreshold", thresholds, "HandleFontSubpixel")
-        .selection = ui.fontSubpixelThreshold / 3;
+        .selection = uint(ui.fontSubpixelThreshold / 3);
 
     // Add a drop-down menu to control oversampling.
     Array<String>  limits = {
@@ -146,17 +146,17 @@ DropDownList@ CreateMenu(String label, Array<String> items, String handler)
     container.AddChild(list);
     list.SetStyleAuto();
     
-    for (int i = 0; i < items.length; ++i)
+    for (uint i = 0; i < items.length; ++i)
     {
         Text@ t = Text();
         list.AddItem(t);
         t.text = items[i];
         t.SetStyleAuto();
-        t.minWidth = t.rowWidths[0] + 10;
+        t.minWidth = int(t.rowWidths[0] + 10);
         t.AddTag(TEXT_TAG);
     }
     
-    text.maxWidth = text.rowWidths[0];
+    text.maxWidth = int(text.rowWidths[0]);
     
     SubscribeToEvent(list, "ItemSelected", handler);
     return list;
@@ -173,7 +173,7 @@ void HandleWhiteBackground(StringHash eventType, VariantMap& eventData)
     renderer.defaultZone.fogColor = bg;
 
     Array<UIElement@>@ elements = uielement.GetChildrenWithTag(TEXT_TAG, true);
-    for (int i = 0; i < elements.length; ++i)
+    for (uint i = 0; i < elements.length; ++i)
     {
         elements[i].color = fg;
     }
