@@ -10,6 +10,7 @@
 #include <Urho3D/Graphics/Model.h>
 #include <Urho3D/Graphics/OcclusionBuffer.h>
 #include <Urho3D/Graphics/Octree.h>
+#include <Urho3D/Graphics/Renderer.h>
 #include <Urho3D/Graphics/RibbonTrail.h>
 #include <Urho3D/Graphics/StaticModel.h>
 #include <Urho3D/Graphics/Technique.h>
@@ -593,4 +594,15 @@ TEST_CASE("Vertex element helpers describe a buffer layout", "[Graphics]")
         REQUIRE(VertexElement(TYPE_VECTOR3, SEM_POSITION) != VertexElement(TYPE_VECTOR3, SEM_NORMAL));
         REQUIRE(VertexElement(TYPE_VECTOR2, SEM_TEXCOORD, 0) != VertexElement(TYPE_VECTOR2, SEM_TEXCOORD, 1));
     }
+}
+
+TEST_CASE("Renderer reports empty statistics before any view is rendered", "[Graphics]")
+{
+    SharedPtr<Renderer> renderer(new Renderer(HeadlessContext()));
+
+    REQUIRE(renderer->GetNumViews() == 0);
+    REQUIRE(renderer->GetNumGeometries(false) == 0);
+    REQUIRE(renderer->GetNumLights(false) == 0);
+    REQUIRE(renderer->GetNumShadowMaps(false) == 0);
+    REQUIRE(renderer->GetNumOccluders(false) == 0);
 }

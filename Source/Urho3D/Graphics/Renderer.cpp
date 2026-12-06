@@ -573,7 +573,7 @@ Technique* Renderer::GetDefaultTechnique() const
 unsigned Renderer::GetNumGeometries(bool allViews) const
 {
     unsigned numGeometries = 0;
-    unsigned lastView = allViews ? views_.Size() : 1;
+    unsigned lastView = allViews ? views_.Size() : Min(views_.Size(), 1U);
 
     for (unsigned i = 0; i < lastView; ++i)
     {
@@ -591,7 +591,7 @@ unsigned Renderer::GetNumGeometries(bool allViews) const
 unsigned Renderer::GetNumLights(bool allViews) const
 {
     unsigned numLights = 0;
-    unsigned lastView = allViews ? views_.Size() : 1;
+    unsigned lastView = allViews ? views_.Size() : Min(views_.Size(), 1U);
 
     for (unsigned i = 0; i < lastView; ++i)
     {
@@ -608,7 +608,7 @@ unsigned Renderer::GetNumLights(bool allViews) const
 unsigned Renderer::GetNumShadowMaps(bool allViews) const
 {
     unsigned numShadowMaps = 0;
-    unsigned lastView = allViews ? views_.Size() : 1;
+    unsigned lastView = allViews ? views_.Size() : Min(views_.Size(), 1U);
 
     for (unsigned i = 0; i < lastView; ++i)
     {
@@ -630,7 +630,7 @@ unsigned Renderer::GetNumShadowMaps(bool allViews) const
 unsigned Renderer::GetNumOccluders(bool allViews) const
 {
     unsigned numOccluders = 0;
-    unsigned lastView = allViews ? views_.Size() : 1;
+    unsigned lastView = allViews ? views_.Size() : Min(views_.Size(), 1U);
 
     for (unsigned i = 0; i < lastView; ++i)
     {
