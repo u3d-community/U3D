@@ -1208,7 +1208,7 @@ void Connection::ProcessNode(unsigned nodeID)
     {
         // Replication state found: the node is either be existing or removed
         Node* node = i->second_.node_;
-        if (!node)
+        if (!node || node->GetScene() != scene_)
         {
             msg_.Clear();
             msg_.WriteNetID(nodeID);
@@ -1383,7 +1383,7 @@ void Connection::ProcessExistingNode(Node* node, NodeReplicationState& nodeState
         HashMap<unsigned, ComponentReplicationState>::Iterator current = i++;
         ComponentReplicationState& componentState = current->second_;
         Component* component = componentState.component_;
-        if (!component)
+        if (!component || component->GetNode() != node)
         {
             // Removed component
             msg_.Clear();

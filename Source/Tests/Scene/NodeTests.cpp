@@ -4,6 +4,7 @@
 #include <Urho3D/Resource/JSONFile.h>
 #include <Urho3D/Resource/XMLFile.h>
 #include <Urho3D/Scene/Node.h>
+#include <Urho3D/Scene/ReplicationState.h>
 #include <Urho3D/Scene/Scene.h>
 #include <Urho3D/Scene/SplinePath.h>
 #include <Urho3D/Scene/ValueAnimation.h>
@@ -404,5 +405,43 @@ TEST_CASE("SplinePath interpolates through control points", "[Scene]")
         spline->ClearControlPoints();
         REQUIRE(spline->GetPoint(0.5f) == Vector3::ZERO);
         REQUIRE_EQ_F(spline->GetLength(), before);
+    }
+}
+
+TEST_CASE("Removing a node from the scene drops its replication states", "[Scene]")
+{
+    NodeReplicationState nodeState;
+    nodeState.connection_ = nullptr;
+    nodeState.sceneState_ = nullptr;
+    nodeState.markedDirty_ = true;
+    ComponentReplicationState componentState;
+    componentState.connection_ = nullptr;
+    componentState.nodeState_ = &nodeState;
+
+    SharedPtr<Scene> scene = MakeScene();
+    SharedPtr<Node> node(scene->CreateChild("Replicated", REPLICATED));
+    SharedPtr<Component> component(node->CreateComponent<SplinePath>());
+    node->AddReplicationState(&nodeState);
+    component->AddReplicationState(&componentState);
+
+    REQUIRE(node->GetNetworkState()->replicationStates_.Size() == 1);
+    REQUIRE(component->GetNetworkState()->replicationStates_.Size() == 1);
+
+    SECTION("removing the node clears the node and its components")
+    {
+        node->Remove();
+
+        REQUIRE(node->GetScene() == nullptr);
+        REQUIRE(node->GetNetworkState()->replicationStates_.Empty());
+        REQUIRE(component->GetNetworkState()->replicationStates_.Empty());
+    }
+
+    SECTION("removing only the component clears the component")
+    {
+        node->RemoveComponent(component);
+
+        REQUIRE(component->GetNode() == nullptr);
+        REQUIRE(component->GetNetworkState()->replicationStates_.Empty());
+        REQUIRE(node->GetNetworkState()->replicationStates_.Size() == 1);
     }
 }

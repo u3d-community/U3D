@@ -1,6 +1,13 @@
 #include "TestUtils.h"
+#include <Urho3D/Core/Timer.h>
+#include <Urho3D/Network/Connection.h>
 #include <Urho3D/Network/Network.h>
 #include <Urho3D/Network/NetworkPriority.h>
+#include <Urho3D/Resource/ResourceCache.h>
+#include <Urho3D/Scene/Scene.h>
+#include <Urho3D/Scene/SplinePath.h>
+
+#include <functional>
 
 using namespace Urho3D;
 using namespace U3DTest;
@@ -60,4 +67,87 @@ TEST_CASE("Network settings and remote event allowlist", "[Network]")
     REQUIRE_FALSE(network->IsServerRunning());
     REQUIRE(network->GetServerConnection() == nullptr);
     REQUIRE(network->GetClientConnections().Empty());
+}
+
+namespace
+{
+
+class ReplicationContext
+{
+public:
+    ReplicationContext()
+    {
+        context_->RegisterSubsystem(new ResourceCache(context_));
+        RegisterSceneLibrary(context_);
+        network_ = new Network(context_);
+        context_->RegisterSubsystem(network_);
+        scene_ = new Scene(context_);
+    }
+
+    TestContext context_;
+    Network* network_;
+    SharedPtr<Scene> scene_;
+};
+
+bool PumpUntil(ReplicationContext& server, ReplicationContext& client, const std::function<bool()>& done)
+{
+    for (unsigned i = 0; i < 300; ++i)
+    {
+        server.network_->Update(1.0f);
+        client.network_->Update(1.0f);
+        if (done())
+        {
+            return true;
+        }
+        server.network_->PostUpdate(1.0f);
+        client.network_->PostUpdate(1.0f);
+        Time::Sleep(10);
+    }
+    return false;
+}
+
+}
+
+TEST_CASE("Clients drop nodes and components detached on the server while still referenced", "[Network]")
+{
+    const unsigned short port = 47813;
+    ReplicationContext server;
+    ReplicationContext client;
+    REQUIRE(server.network_->StartServer(port));
+    REQUIRE(client.network_->Connect("127.0.0.1", port, client.scene_));
+
+    REQUIRE(PumpUntil(server, client, [&]() { return server.network_->GetClientConnections().Size() == 1; }));
+    Connection* connection = server.network_->GetClientConnections()[0];
+    connection->SetScene(server.scene_);
+
+    SharedPtr<Node> detachedNode(server.scene_->CreateChild("Detached"));
+    Node* keptNode = server.scene_->CreateChild("Kept");
+    SharedPtr<SplinePath> detachedComponent(keptNode->CreateComponent<SplinePath>());
+    const unsigned detachedNodeID = detachedNode->GetID();
+    const unsigned keptNodeID = keptNode->GetID();
+
+    REQUIRE(PumpUntil(server, client, [&]()
+    {
+        Node* replicatedKept = client.scene_->GetNode(keptNodeID);
+        return client.scene_->GetNode(detachedNodeID) && replicatedKept && replicatedKept->GetComponent<SplinePath>();
+    }));
+
+    SECTION("a removed node")
+    {
+        detachedNode->Remove();
+        REQUIRE(detachedNode->GetScene() == nullptr);
+        REQUIRE(PumpUntil(server, client, [&]() { return client.scene_->GetNode(detachedNodeID) == nullptr; }));
+        REQUIRE(client.scene_->GetNode(keptNodeID) != nullptr);
+    }
+
+    SECTION("a removed component")
+    {
+        keptNode->RemoveComponent(detachedComponent);
+        REQUIRE(detachedComponent->GetNode() == nullptr);
+        REQUIRE(PumpUntil(server, client, [&]() { return client.scene_->GetNode(keptNodeID)->GetComponent<SplinePath>() == nullptr; }));
+        REQUIRE(client.scene_->GetNode(detachedNodeID) != nullptr);
+    }
+
+    client.network_->Disconnect();
+    server.network_->StopServer();
 }
