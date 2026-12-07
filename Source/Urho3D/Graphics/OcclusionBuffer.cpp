@@ -28,6 +28,8 @@
 #include "../Graphics/OcclusionBuffer.h"
 #include "../IO/Log.h"
 
+#include <cmath>
+
 #include "../DebugNew.h"
 
 namespace Urho3D
@@ -887,6 +889,9 @@ void OcclusionBuffer::DrawTriangle2D(const Vector3* vertices, bool clockwise, un
     const bool bottomDegenerate = middleY == bottomY;
 
     Gradients gradients(vertices);
+    if (!std::isfinite(gradients.dInvZdX_) || !std::isfinite(gradients.dInvZdY_))
+        return;
+
     Edge topToBottom(gradients, vertices[top], vertices[bottom], topY);
 
     int* bufferData = buffers_[threadIndex].data_;

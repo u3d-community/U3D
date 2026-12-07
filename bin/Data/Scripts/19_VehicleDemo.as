@@ -107,9 +107,9 @@ void CreateScene()
         object.material = cache.GetResource("Material", "Materials/Mushroom.xml");
         object.castShadows = true;
 
-        RigidBody@ body = objectNode.CreateComponent("RigidBody");
+        @body = objectNode.CreateComponent("RigidBody");
         body.collisionLayer = 2;
-        CollisionShape@ shape = objectNode.CreateComponent("CollisionShape");
+        @shape = objectNode.CreateComponent("CollisionShape");
         shape.SetTriangleMesh(object.model, 0);
     }
 }

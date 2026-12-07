@@ -152,7 +152,8 @@ void HandleMouseButtonDown(StringHash eventType, VariantMap& eventData)
     TileMapLayer2D@ layer = map.GetLayer(0);
 
     Vector2 pos = GetMousePositionXY();
-    int x, y;
+    int x = 0;
+    int y = 0;
     if (map.PositionToTileIndex(x, y, pos))
     {
         // Get tile's sprite. Note that layer.GetTile(x, y).sprite is read-only, so we get the sprite through tile's node

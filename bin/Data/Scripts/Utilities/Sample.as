@@ -155,7 +155,7 @@ void CreateConsoleAndDebugHud()
 
 void HandleKeyUp(StringHash eventType, VariantMap& eventData)
 {
-    int key = eventData["Key"].GetInt();
+    uint key = eventData["Key"].GetUInt();
 
     // Close console (if open) or exit when ESC is pressed
     if (key == KEY_ESCAPE)
@@ -178,7 +178,7 @@ void HandleKeyUp(StringHash eventType, VariantMap& eventData)
 
 void HandleKeyDown(StringHash eventType, VariantMap& eventData)
 {
-    int key = eventData["Key"].GetInt();
+    uint key = eventData["Key"].GetUInt();
 
     // Toggle console with F1
     if (key == KEY_F1)
@@ -208,7 +208,7 @@ void HandleKeyDown(StringHash eventType, VariantMap& eventData)
         // Texture quality
         else if (key == '1')
         {
-            int quality = renderer.textureQuality;
+            uint quality = renderer.textureQuality;
             ++quality;
             if (quality > QUALITY_HIGH)
                 quality = QUALITY_LOW;
@@ -218,7 +218,7 @@ void HandleKeyDown(StringHash eventType, VariantMap& eventData)
         // Material quality
         else if (key == '2')
         {
-            int quality = renderer.materialQuality;
+            uint quality = renderer.materialQuality;
             ++quality;
             if (quality > QUALITY_HIGH)
                 quality = QUALITY_LOW;

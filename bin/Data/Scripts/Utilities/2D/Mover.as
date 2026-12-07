@@ -104,7 +104,7 @@ class Mover : ScriptObject
         {
             if (speed > 0.0f)
             {
-                if (currentPathID + 1 < path.length)
+                if (currentPathID + 1 < int(path.length))
                     currentPathID = currentPathID + 1;
                 else
                 {

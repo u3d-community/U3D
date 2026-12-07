@@ -121,8 +121,8 @@ void CreateScene()
 
     for (uint i = 0; i < NUM_LIGHTS; ++i)
     {
-        Node@ lightNode = scene_.CreateChild("SpotLight");
-        Light@ light = lightNode.CreateComponent("Light");
+        @lightNode = scene_.CreateChild("SpotLight");
+        @light = lightNode.CreateComponent("Light");
 
         float angle = 0.0f;
 

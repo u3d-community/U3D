@@ -110,7 +110,7 @@ void CreateScene()
     // Finally create one model (pyramid shape) and a StaticModel to display it from scratch
     // Note: there are duplicated vertices to enable face normals. We will calculate normals programmatically
     {
-        const uint numVertices = 18;
+        numVertices = 18;
 
         float[] vertexData = {
             // Position          Normal

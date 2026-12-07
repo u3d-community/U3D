@@ -342,7 +342,7 @@ TEST_CASE("SoundSource3D clamps its attenuation parameters", "[Audio]")
     source->SetDistanceAttenuation(5.0f, 50.0f, 2.0f);
     REQUIRE_NEAR(source->GetNearDistance(), 5.0f, 0.001f);
     REQUIRE_NEAR(source->GetFarDistance(), 50.0f, 0.001f);
-    REQUIRE_NEAR(source->RollAngleoffFactor(), 2.0f, 0.001f);
+    REQUIRE_NEAR(source->GetRolloffFactor(), 2.0f, 0.001f);
 
     source->SetNearDistance(-1.0f);
     REQUIRE_NEAR(source->GetNearDistance(), 0.0f, 0.001f);

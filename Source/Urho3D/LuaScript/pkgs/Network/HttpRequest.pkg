@@ -10,6 +10,8 @@ enum HttpRequestState
 
 class HttpRequest
 {
+    ~HttpRequest();
+
     const String GetURL() const;
     const String GetVerb() const;
     String GetError() const;

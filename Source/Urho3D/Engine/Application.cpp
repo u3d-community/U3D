@@ -22,7 +22,9 @@
 
 #include "../Precompiled.h"
 
+#include "../Core/ProcessUtils.h"
 #include "../Engine/Application.h"
+#include "../Engine/EngineDefs.h"
 #include "../IO/IOEvents.h"
 #include "../IO/Log.h"
 
@@ -111,6 +113,12 @@ void Application::ErrorExit(const String& message)
 {
     engine_->Exit(); // Close the rendering window
     exitCode_ = EXIT_FAILURE;
+
+    if (engineParameters_.Contains(EP_TIME_OUT))
+    {
+        PrintLine(message.Length() ? message : startupErrors_, true);
+        return;
+    }
 
     if (!message.Length())
     {

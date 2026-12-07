@@ -470,6 +470,7 @@ void SaveScene(bool initial)
     if (!initial)
         filename = demoFilename + "InGame";
 
+    fileSystem.CreateDir(fileSystem.programDir + "Data/Scenes");
     File saveFile(fileSystem.programDir + "Data/Scenes/" + filename + ".xml", FILE_WRITE);
     scene_.SaveXML(saveFile);
 }

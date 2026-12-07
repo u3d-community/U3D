@@ -111,11 +111,11 @@
             }
 
             calculateCanvasSize();
-            if (Module['JSCanvasSize']) {
+            if (Module['_JSCanvasSize']) {
                 if (isFullScreen()) {
-                    Module.JSCanvasSize(screen.width * devicePixelRatio, screen.height * devicePixelRatio, true, devicePixelRatio);
+                    Module._JSCanvasSize(screen.width * devicePixelRatio, screen.height * devicePixelRatio, true, devicePixelRatio);
                 } else {
-                    Module.JSCanvasSize(canvasWidth, canvasHeight, false, devicePixelRatio);
+                    Module._JSCanvasSize(canvasWidth, canvasHeight, false, devicePixelRatio);
                 }
             }
         }
@@ -214,14 +214,16 @@
             if (Module.calledRun)
             {
                 // Loading has finished, we have run but not called main
-                callMain();
+                callMain((Module.arguments || []).slice());
                 // This calls ready a second time, but it fixes the screen size
                 ready();
             }
             else
             {
-                // If the module has not been run, just turn off noInitialRun
-                Module.noInitialRun = false;
+                Module.postRun.push(function () {
+                    callMain((Module.arguments || []).slice());
+                    ready();
+                });
             }
         }, { once: true });
 
@@ -263,7 +265,7 @@
 
                 // Renderer resolution is wrong, update it with the calculated values
                 console.log('Renderer and canvas resolution mismatch, updating renderer resolution width', this.canvas.width, 'to', width, 'and height', this.canvas.height, 'to', height);
-                Module.JSCanvasSize(canvasWidth, canvasHeight, false, devicePixelRatio);
+                Module._JSCanvasSize(canvasWidth, canvasHeight, false, devicePixelRatio);
             },
 
             // Retrieve the current status of the application

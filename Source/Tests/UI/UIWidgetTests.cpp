@@ -386,7 +386,7 @@ TEST_CASE("ListView manages items and selection", "[UI]")
 
     SECTION("removing an item shrinks the list")
     {
-        UIElement* second = list->GetItem(1);
+        SharedPtr<UIElement> second(list->GetItem(1));
         list->RemoveItem(second);
         REQUIRE(list->GetNumItems() == 3);
         REQUIRE(list->FindItem(second) == M_MAX_UNSIGNED);

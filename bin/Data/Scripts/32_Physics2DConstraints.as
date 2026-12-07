@@ -449,7 +449,7 @@ void HandleTouchBegin3(StringHash eventType, VariantMap& eventData)
         pickedNode = rigidBody.node;
         StaticSprite2D@ staticSprite = pickedNode.GetComponent("StaticSprite2D");
         staticSprite.color = Color(1.0f, 0.0f, 0.0f, 1.0f); // Temporary modify color of the picked sprite
-        RigidBody2D@ rigidBody = pickedNode.GetComponent("RigidBody2D");
+        @rigidBody = pickedNode.GetComponent("RigidBody2D");
 
         // Create a ConstraintMouse2D - Temporary apply this constraint to the pickedNode to allow grasping and moving with touch
         ConstraintMouse2D@ constraintMouse = pickedNode.CreateComponent("ConstraintMouse2D");

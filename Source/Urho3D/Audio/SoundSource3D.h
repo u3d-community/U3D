@@ -86,7 +86,8 @@ public:
 
     /// Return rolloff power factor.
     /// @property{get_rolloffFactor}
-    float RollAngleoffFactor() const { return rolloffFactor_; }
+    float GetRolloffFactor() const { return rolloffFactor_; }
+    URHO3D_DEPRECATED float RollAngleoffFactor() const { return rolloffFactor_; }
 
 protected:
     /// Near distance.

@@ -990,6 +990,10 @@ void Scene::NodeRemoved(Node* node)
     else
         localNodes_.Erase(id);
 
+    NetworkState* networkState = node->GetNetworkState();
+    if (networkState)
+        networkState->replicationStates_.Clear();
+
     node->ResetScene();
 
     // Remove node from tag cache
@@ -1059,6 +1063,10 @@ void Scene::ComponentRemoved(Component* component)
         replicatedComponents_.Erase(id);
     else
         localComponents_.Erase(id);
+
+    NetworkState* networkState = component->GetNetworkState();
+    if (networkState)
+        networkState->replicationStates_.Clear();
 
     component->SetID(0);
     component->OnSceneSet(nullptr);

@@ -31,10 +31,10 @@ namespace Urho3D
 
 Intersection PointOctreeQuery::TestOctant(const BoundingBox& box, bool inside)
 {
-    if (inside)
-        return INSIDE;
+    if (box.IsInside(point_) == OUTSIDE)
+        return OUTSIDE;
     else
-        return box.IsInside(point_);
+        return INTERSECTS;
 }
 
 void PointOctreeQuery::TestDrawables(Drawable** start, Drawable** end, bool inside)

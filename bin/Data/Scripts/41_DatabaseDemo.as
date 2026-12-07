@@ -58,7 +58,7 @@ void Start()
     // We could have used #ifdef to init the connection string during compile time, but below shows how it is done during runtime
     // The "URHO3D_DATABASE_ODBC" compiler define is set when URHO3D_DATABASE_ODBC build option is enabled
     // Connect to a temporary in-memory SQLite database
-    connection = database.Connect(DBAPI == DBAPI_ODBC ? "Driver=SQLite3;Database=:memory:" : "file://");
+    connection = database.Connect(Database::GetAPI() == DBAPI_ODBC ? "Driver=SQLite3;Database=:memory:" : "file://");
 
     // Subscribe to database cursor event to loop through query resultset
     SubscribeToEvent("DbCursor", "HandleDbCursor");

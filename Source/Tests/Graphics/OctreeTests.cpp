@@ -126,7 +126,8 @@ TEST_CASE("Octree finds drawables inside a volume", "[Graphics]")
 
     PointOctreeQuery point(result, Vector3::ZERO);
     fixture.octree_->GetDrawables(point);
-    REQUIRE(result.Contains(origin));
+    REQUIRE(result.Size() == 1);
+    REQUIRE(result[0] == origin);
 
     SECTION("a volume covering everything returns both drawables")
     {

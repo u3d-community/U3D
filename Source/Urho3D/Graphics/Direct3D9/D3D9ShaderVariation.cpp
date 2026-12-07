@@ -325,7 +325,7 @@ bool ShaderVariation::Compile()
 
 void ShaderVariation::ParseParameters(unsigned char* bufData, unsigned bufSize)
 {
-    MOJOSHADER_parseData const* parseData = MOJOSHADER_parse("bytecode", bufData, bufSize, nullptr, 0, nullptr, 0, nullptr, nullptr, nullptr);
+    MOJOSHADER_parseData const* parseData = MOJOSHADER_parse("bytecode", nullptr, bufData, bufSize, nullptr, 0, nullptr, 0, nullptr, nullptr, nullptr);
 
     for (int i = 0; i < parseData->symbol_count; i++)
     {
