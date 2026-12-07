@@ -27,6 +27,8 @@ set (TARGET_NAME MojoShader)
 define_source_files (GLOB_CPP_PATTERNS *.c profiles/*.c GLOB_H_PATTERNS *.h profiles/*.h)
 add_definitions (-DSUPPORT_PROFILE_METAL=0)
 
+set (INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR})
+
 if (MSVC)
     add_definitions (-D_CRT_SECURE_NO_WARNINGS=1 -TP)
 endif (MSVC)

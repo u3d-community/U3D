@@ -253,6 +253,12 @@ void Connection::SetLogStatistics(bool enable)
 
 void Connection::Disconnect(int waitMSec)
 {
+    const SLNet::ConnectionState state = peer_->GetConnectionState(*address_);
+    if (state == SLNet::IS_NOT_CONNECTED || state == SLNet::IS_DISCONNECTED)
+    {
+        return;
+    }
+
     peer_->CloseConnection(*address_, true);
 }
 
